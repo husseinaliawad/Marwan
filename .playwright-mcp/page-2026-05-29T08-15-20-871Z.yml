@@ -1,0 +1,60 @@
+- generic [ref=e2]:
+  - complementary "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: KD
+      - generic [ref=e6]:
+        - strong [ref=e7]: Keystroke IDS
+        - generic [ref=e8]: Behavioral authentication
+    - navigation [ref=e9]:
+      - button "Dashboard" [ref=e10] [cursor=pointer]
+      - button "User Registration" [ref=e11] [cursor=pointer]
+      - button "Typing Capture" [ref=e12] [cursor=pointer]
+      - button "Verification" [ref=e13] [cursor=pointer]
+      - button "Results & Analytics" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - generic [ref=e16]: API Base
+      - code [ref=e17]: http://127.0.0.1:8001
+      - generic [ref=e19]: online
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Academic security analytics workstation
+        - heading "Dashboard" [level=1] [ref=e24]
+      - generic [ref=e25]:
+        - button "Refresh Data" [ref=e26] [cursor=pointer]
+        - button "Train Models" [ref=e27] [cursor=pointer]
+    - region "Dashboard" [ref=e28]:
+      - heading "Dashboard" [level=2] [ref=e29]
+      - generic [ref=e30]:
+        - article [ref=e31]:
+          - text: Registered Users
+          - strong [ref=e32]: "0"
+          - text: 0 collected samples
+        - article [ref=e33]:
+          - text: Selected Model
+          - strong [ref=e34]: Not trained
+          - text: No training run yet
+        - article [ref=e35]:
+          - text: Accuracy
+          - strong [ref=e36]: "--"
+          - text: latest evaluation
+        - article [ref=e37]:
+          - text: Recent Alerts
+          - strong [ref=e38]: "0"
+          - text: drift or impersonation decisions
+      - generic [ref=e39]:
+        - article [ref=e40]:
+          - generic [ref=e42]:
+            - heading "Model Accuracy Comparison" [level=3] [ref=e43]
+            - paragraph [ref=e44]: Random Forest, SVM, MLP, or profile fallback when data is limited.
+          - generic "Model accuracy comparison chart" [ref=e45]
+        - article [ref=e46]:
+          - generic [ref=e48]:
+            - heading "Risk Rates" [level=3] [ref=e49]
+            - paragraph [ref=e50]: False accept, false reject, and equal error rate.
+          - generic "FAR FRR EER chart" [ref=e51]
+        - article [ref=e52]:
+          - generic [ref=e54]:
+            - heading "User Sample Counts" [level=3] [ref=e55]
+            - paragraph [ref=e56]: Enrollment balance across identities.
+          - generic "User sample counts chart" [ref=e57]

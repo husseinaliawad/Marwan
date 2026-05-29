@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keystroke Dynamics Security Console</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317211f'/%3E%3Cpath d='M7 10h18v12H7z' fill='%237dd3c7'/%3E%3Cpath d='M10 13h3v2h-3zm5 0h3v2h-3zm5 0h3v2h-3zM10 17h12v2H10z' fill='%2317211f'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=20260529-3" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">KD</span>
+          <div>
+            <strong>Keystroke IDS</strong>
+            <span>Behavioral authentication</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" type="button" data-view="registration">User Registration</button>
+          <button class="nav-item" type="button" data-view="capture">Typing Capture</button>
+          <button class="nav-item" type="button" data-view="verification">Verification</button>
+          <button class="nav-item" type="button" data-view="analytics">Results &amp; Analytics</button>
+        </nav>
+
+        <div class="system-card">
+          <span class="label">API Base</span>
+          <code id="apiBaseLabel">same origin</code>
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">checking</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Academic security analytics workstation</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="button secondary" id="refreshButton" type="button">Refresh Data</button>
+            <button class="button primary" id="trainButton" type="button">Train Models</button>
+          </div>
+        </header>
+
+        <section class="notice" id="notice" role="status" aria-live="polite" hidden></section>
+
+        <section class="view active" id="dashboard" aria-labelledby="dashboard-title">
+          <h2 id="dashboard-title" class="visually-hidden">Dashboard</h2>
+          <div class="kpi-grid">
+            <article class="kpi">
+              <span class="label">Registered Users</span>
+              <strong id="userCount">0</strong>
+              <span id="sampleTotal">0 collected samples</span>
+            </article>
+            <article class="kpi">
+              <span class="label">Selected Model</span>
+              <strong id="selectedModel">Not trained</strong>
+              <span id="trainingTime">No training run yet</span>
+            </article>
+            <article class="kpi">
+              <span class="label">Accuracy</span>
+              <strong id="accuracyValue">--</strong>
+              <span>latest evaluation</span>
+            </article>
+            <article class="kpi warning">
+              <span class="label">Recent Alerts</span>
+              <strong id="alertCount">0</strong>
+              <span>drift or impersonation decisions</span>
+            </article>
+          </div>
+
+          <div class="panel-grid">
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Model Accuracy Comparison</h3>
+                  <p>Random Forest, SVM, MLP, or profile fallback when data is limited.</p>
+                </div>
+              </div>
+              <canvas id="accuracyChart" class="chart-canvas" height="220" aria-label="Model accuracy comparison chart"></canvas>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Model</th>
+                      <th>Accuracy</th>
+                      <th>FAR</th>
+                      <th>FRR</th>
+                      <th>EER</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="modelTableBody">
+                    <tr><td colspan="6">Train models to compare Random Forest, SVM, and MLP.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Risk Rates</h3>
+                  <p>False accept, false reject, and equal error rate.</p>
+                </div>
+              </div>
+              <canvas id="rateChart" class="chart-canvas" height="220" aria-label="FAR FRR EER chart"></canvas>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>User Sample Counts</h3>
+                  <p>Enrollment balance across identities.</p>
+                </div>
+              </div>
+              <canvas id="sampleChart" class="chart-canvas" height="220" aria-label="User sample counts chart"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="registration" aria-labelledby="registration-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Enrollment</p>
+              <h2 id="registration-title">Register a participant</h2>
+            </div>
+          </div>
+          <div class="split-layout">
+            <form class="panel form-panel" id="registerForm">
+              <label>
+                Username
+                <input name="username" autocomplete="username" required minlength="2" maxlength="64" placeholder="e.g. student_01" />
+              </label>
+              <label>
+                Full name
+                <input name="full_name" autocomplete="name" maxlength="128" placeholder="Optional display name" />
+              </label>
+              <button class="button primary" type="submit">Register User</button>
+            </form>
+
+            <article class="panel roster-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Registered Users</h3>
+                  <p>Users are listed with current enrollment sample counts.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Name</th>
+                      <th>Samples</th>
+                    </tr>
+                  </thead>
+                  <tbody id="userTableBody">
+                    <tr><td colspan="3">No users loaded.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="capture" aria-labelledby="capture-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Training data</p>
+              <h2 id="capture-title">Collect typing samples</h2>
+            </div>
+          </div>
+          <div class="capture-grid">
+            <form class="panel form-panel" id="sampleForm">
+              <label>
+                Claimed user
+                <select name="username" id="sampleUser" required></select>
+              </label>
+              <label>
+                Prompt phrase
+                <textarea name="phrase" id="samplePhrase" rows="3" required>The quick brown fox jumps over the lazy dog</textarea>
+              </label>
+              <label>
+                Type the phrase here
+                <textarea name="typingArea" id="sampleTypingArea" rows="5" autocomplete="off" spellcheck="false" required></textarea>
+              </label>
+              <div class="capture-stats">
+                <span><strong id="sampleEventCount">0</strong> events</span>
+                <span><strong id="sampleLatency">--</strong> ms avg dwell</span>
+                <span><strong id="sampleMatch">0%</strong> phrase match</span>
+              </div>
+              <div class="button-row">
+                <button class="button secondary" id="resetSampleButton" type="button">Reset Capture</button>
+                <button class="button primary" type="submit">Submit Sample</button>
+              </div>
+            </form>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Capture Trace</h3>
+                  <p>Keydown and keyup events captured with browser timestamps.</p>
+                </div>
+              </div>
+              <div class="event-log" id="sampleEventLog">No events captured.</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="verification" aria-labelledby="verification-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Authentication</p>
+              <h2 id="verification-title">Verify a claimed identity</h2>
+            </div>
+          </div>
+          <div class="capture-grid">
+            <form class="panel form-panel" id="verifyForm">
+              <label>
+                Claimed user
+                <select name="username" id="verifyUser" required></select>
+              </label>
+              <label>
+                Verification phrase
+                <textarea name="phrase" id="verifyPhrase" rows="3" required>The quick brown fox jumps over the lazy dog</textarea>
+              </label>
+              <label>
+                Type for verification
+                <textarea name="typingArea" id="verifyTypingArea" rows="5" autocomplete="off" spellcheck="false" required></textarea>
+              </label>
+              <div class="toggle-line">
+                <input type="checkbox" id="continuousToggle" />
+                <label for="continuousToggle">Continuous authentication every 10 seconds while typing</label>
+              </div>
+              <div class="capture-stats">
+                <span><strong id="verifyEventCount">0</strong> events</span>
+                <span><strong id="verifyScoreMini">--</strong> score</span>
+                <span><strong id="continuousStatus">idle</strong> continuous status</span>
+              </div>
+              <div class="button-row">
+                <button class="button secondary" id="resetVerifyButton" type="button">Reset Capture</button>
+                <button class="button primary" type="submit">Verify Identity</button>
+              </div>
+            </form>
+
+            <article class="panel result-panel" id="verificationResult">
+              <span class="label">Decision</span>
+              <strong>No verification yet</strong>
+              <p>Submit a captured sample to compare the claimed identity against the trained profile.</p>
+              <dl>
+                <div><dt>Model</dt><dd id="resultModel">--</dd></div>
+                <div><dt>Score</dt><dd id="resultScore">--</dd></div>
+                <div><dt>Drift</dt><dd id="resultDrift">--</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="analytics" aria-labelledby="analytics-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2 id="analytics-title">Analytics and verification history</h2>
+            </div>
+          </div>
+          <div class="panel-grid">
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Feature Importance</h3>
+                  <p>Available when the selected model exposes feature importances.</p>
+                </div>
+              </div>
+              <canvas id="featureChart" class="chart-canvas chart-canvas-tall" height="260" aria-label="Feature importance chart"></canvas>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h3>Recent Verification Attempts</h3>
+                  <p>Stored decisions from /metrics.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>User</th>
+                      <th>Decision</th>
+                      <th>Score</th>
+                      <th>Model</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attemptTableBody">
+                    <tr><td colspan="5">No verification attempts loaded.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js?v=20260529-4" defer></script>
+  </body>
+</html>

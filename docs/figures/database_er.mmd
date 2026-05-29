@@ -1,0 +1,33 @@
+erDiagram
+    USERS ||--o{ TYPING_SAMPLES : owns
+    USERS ||--o{ VERIFICATION_ATTEMPTS : claims
+    TRAINING_RUNS {
+        int id PK
+        string selected_model
+        json metrics_json
+        datetime created_at
+    }
+    USERS {
+        int id PK
+        string username UK
+        string full_name
+        datetime created_at
+    }
+    TYPING_SAMPLES {
+        int id PK
+        int user_id FK
+        string phrase
+        json raw_events_json
+        json features_json
+        datetime created_at
+    }
+    VERIFICATION_ATTEMPTS {
+        int id PK
+        int user_id FK
+        string phrase
+        float score
+        string decision
+        string model_name
+        json features_json
+        datetime created_at
+    }

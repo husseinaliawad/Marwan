@@ -1,0 +1,60 @@
+- generic [ref=e2]:
+  - complementary "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: KD
+      - generic [ref=e6]:
+        - strong [ref=e7]: Keystroke IDS
+        - generic [ref=e8]: Behavioral authentication
+    - navigation [ref=e9]:
+      - button "Dashboard" [ref=e10] [cursor=pointer]
+      - button "User Registration" [ref=e11] [cursor=pointer]
+      - button "Typing Capture" [active] [ref=e12] [cursor=pointer]
+      - button "Verification" [ref=e13] [cursor=pointer]
+      - button "Results & Analytics" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - generic [ref=e16]: API Base
+      - code [ref=e17]: http://127.0.0.1:8001
+      - generic [ref=e19]: offline
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Academic security analytics workstation
+        - heading "Typing Capture" [level=1] [ref=e87]
+      - generic [ref=e25]:
+        - button "Refresh Data" [ref=e26] [cursor=pointer]
+        - button "Train Models" [ref=e27] [cursor=pointer]
+    - status [ref=e86]: Cannot read properties of null (reading 'reset')
+    - region "Collect typing samples" [ref=e88]:
+      - generic [ref=e90]:
+        - paragraph [ref=e91]: Training data
+        - heading "Collect typing samples" [level=2] [ref=e92]
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]:
+            - text: Claimed user
+            - combobox "Claimed user" [ref=e96]:
+              - option "Select user" [selected]
+          - generic [ref=e97]:
+            - text: Prompt phrase
+            - textbox "Prompt phrase" [ref=e98]: The quick brown fox jumps over the lazy dog
+          - generic [ref=e99]:
+            - text: Type the phrase here
+            - textbox "Type the phrase here" [ref=e100]
+          - generic [ref=e101]:
+            - generic [ref=e102]:
+              - strong [ref=e103]: "0"
+              - text: events
+            - generic [ref=e104]:
+              - strong [ref=e105]: "--"
+              - text: ms avg dwell
+            - generic [ref=e106]:
+              - strong [ref=e107]: 0%
+              - text: phrase match
+          - generic [ref=e108]:
+            - button "Reset Capture" [ref=e109] [cursor=pointer]
+            - button "Submit Sample" [ref=e110] [cursor=pointer]
+        - article [ref=e111]:
+          - generic [ref=e113]:
+            - heading "Capture Trace" [level=3] [ref=e114]
+            - paragraph [ref=e115]: Keydown and keyup events captured with browser timestamps.
+          - generic [ref=e116]: No events captured.

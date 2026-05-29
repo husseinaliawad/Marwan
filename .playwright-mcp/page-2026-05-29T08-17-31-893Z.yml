@@ -1,0 +1,62 @@
+- generic [ref=e2]:
+  - complementary "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: KD
+      - generic [ref=e6]:
+        - strong [ref=e7]: Keystroke IDS
+        - generic [ref=e8]: Behavioral authentication
+    - navigation [ref=e9]:
+      - button "Dashboard" [ref=e10] [cursor=pointer]
+      - button "User Registration" [ref=e11] [cursor=pointer]
+      - button "Typing Capture" [ref=e12] [cursor=pointer]
+      - button "Verification" [ref=e13] [cursor=pointer]
+      - button "Results & Analytics" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - generic [ref=e16]: API Base
+      - code [ref=e17]: http://127.0.0.1:8001
+      - generic [ref=e19]: online
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Academic security analytics workstation
+        - heading "Typing Capture" [level=1] [ref=e58]
+      - generic [ref=e25]:
+        - button "Refresh Data" [ref=e26] [cursor=pointer]
+        - button "Train Models" [ref=e27] [cursor=pointer]
+    - region "Collect typing samples" [ref=e59]:
+      - generic [ref=e61]:
+        - paragraph [ref=e62]: Training data
+        - heading "Collect typing samples" [level=2] [ref=e63]
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - text: Claimed user
+            - combobox "Claimed user" [ref=e67]:
+              - option "Select user"
+              - option "ui_test_0529_b" [selected]
+              - option "husseina"
+              - option "ui_test_0529"
+          - generic [ref=e68]:
+            - text: Prompt phrase
+            - textbox "Prompt phrase" [ref=e69]: The quick brown fox jumps over the lazy dog
+          - generic [ref=e70]:
+            - text: Type the phrase here
+            - textbox "Type the phrase here" [active] [ref=e71]: The quick brown fox jumps over the lazy dog
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - strong [ref=e74]: "88"
+              - text: events
+            - generic [ref=e75]:
+              - strong [ref=e76]: "6"
+              - text: ms avg dwell
+            - generic [ref=e77]:
+              - strong [ref=e78]: 100%
+              - text: phrase match
+          - generic [ref=e79]:
+            - button "Reset Capture" [ref=e80] [cursor=pointer]
+            - button "Submit Sample" [ref=e81] [cursor=pointer]
+        - article [ref=e82]:
+          - generic [ref=e84]:
+            - heading "Capture Trace" [level=3] [ref=e85]
+            - paragraph [ref=e86]: Keydown and keyup events captured with browser timestamps.
+          - generic [ref=e87]: 009 keydown Space 23942.9 ms 010 keyup Space 23950.1 ms 011 keydown KeyQ 23953.0 ms 012 keyup KeyQ 23958.9 ms 013 keydown KeyU 23961.5 ms 014 keyup KeyU 23967.7 ms 015 keydown KeyI 23971.9 ms 016 keyup KeyI 23979.2 ms 017 keydown KeyC 23981.1 ms 018 keyup KeyC 23987.7 ms 019 keydown KeyK 23991.4 ms 020 keyup KeyK 23997.7 ms 021 keydown Space 24000.2 ms 022 keyup Space 24006.6 ms 023 keydown KeyB 24009.4 ms 024 keyup KeyB 24018.3 ms 025 keydown KeyR 24023.5 ms 026 keyup KeyR 24031.4 ms 027 keydown KeyO 24036.1 ms 028 keyup KeyO 24043.6 ms 029 keydown KeyW 24045.6 ms 030 keyup KeyW 24051.2 ms 031 keydown KeyN 24054.4 ms 032 keyup KeyN 24059.6 ms 033 keydown Space 24061.7 ms 034 keyup Space 24066.2 ms 035 keydown KeyF 24069.5 ms 036 keyup KeyF 24074.0 ms 037 keydown KeyO 24076.0 ms 038 keyup KeyO 24080.5 ms 039 keydown KeyX 24082.6 ms 040 keyup KeyX 24087.4 ms 041 keydown Space 24089.5 ms 042 keyup Space 24095.0 ms 043 keydown KeyJ 24099.0 ms 044 keyup KeyJ 24104.5 ms 045 keydown KeyU 24106.1 ms 046 keyup KeyU 24110.9 ms 047 keydown KeyM 24113.0 ms 048 keyup KeyM 24118.2 ms 049 keydown KeyP 24119.8 ms 050 keyup KeyP 24125.5 ms 051 keydown KeyS 24127.8 ms 052 keyup KeyS 24132.7 ms 053 keydown Space 24135.9 ms 054 keyup Space 24144.4 ms 055 keydown KeyO 24147.4 ms 056 keyup KeyO 24153.1 ms 057 keydown KeyV 24158.5 ms 058 keyup KeyV 24169.2 ms 059 keydown KeyE 24170.7 ms 060 keyup KeyE 24174.5 ms 061 keydown KeyR 24176.3 ms 062 keyup KeyR 24180.7 ms 063 keydown Space 24182.8 ms 064 keyup Space 24187.1 ms 065 keydown KeyT 24188.9 ms 066 keyup KeyT 24194.6 ms 067 keydown KeyH 24197.5 ms 068 keyup KeyH 24202.7 ms 069 keydown KeyE 24204.8 ms 070 keyup KeyE 24209.5 ms 071 keydown Space 24212.2 ms 072 keyup Space 24216.8 ms 073 keydown KeyL 24219.6 ms 074 keyup KeyL 24225.7 ms 075 keydown KeyA 24227.5 ms 076 keyup KeyA 24232.5 ms 077 keydown KeyZ 24234.2 ms 078 keyup KeyZ 24239.6 ms 079 keydown KeyY 24242.7 ms 080 keyup KeyY 24247.7 ms 081 keydown Space 24250.4 ms 082 keyup Space 24255.7 ms 083 keydown KeyD 24257.7 ms 084 keyup KeyD 24263.4 ms 085 keydown KeyO 24265.5 ms 086 keyup KeyO 24271.0 ms 087 keydown KeyG 24273.3 ms 088 keyup KeyG 24278.2 ms

@@ -1,0 +1,15 @@
+flowchart LR
+    A["واجهة المستخدم HTML/CSS/JavaScript"] --> B["FastAPI REST API"]
+    B --> C["استخلاص خصائص ضغطات المفاتيح"]
+    C --> D["SQLite Database"]
+    D --> E["خط تدريب النماذج"]
+    E --> F["Random Forest"]
+    E --> G["SVM"]
+    E --> H["MLP Neural Network"]
+    F --> I["اختيار أفضل نموذج"]
+    G --> I
+    H --> I
+    I --> J["ملفات artifacts: النموذج والبروفايلات"]
+    J --> K["التحقق من الهوية"]
+    C --> K
+    K --> L["مستخدم حقيقي / مشبوه / انتحال"]

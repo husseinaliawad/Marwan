@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant U as المستخدم
+    participant W as الواجهة
+    participant A as FastAPI
+    participant F as Feature Extraction
+    participant M as ML/Profile Model
+    participant D as SQLite
+    U->>W: يختار الحساب ويكتب العبارة
+    W->>W: تسجيل keydown و keyup مع الزمن
+    W->>A: POST /verify
+    A->>F: استخراج الخصائص
+    F-->>A: متجه الخصائص
+    A->>M: حساب درجة التشابه
+    M-->>A: score + decision
+    A->>D: حفظ محاولة التحقق
+    A-->>W: Genuine / Suspicious / Impersonation
+    W-->>U: عرض النتيجة والتنبيه

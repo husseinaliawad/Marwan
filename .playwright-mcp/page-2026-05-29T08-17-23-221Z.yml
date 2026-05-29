@@ -1,0 +1,62 @@
+- generic [ref=e2]:
+  - complementary "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: KD
+      - generic [ref=e6]:
+        - strong [ref=e7]: Keystroke IDS
+        - generic [ref=e8]: Behavioral authentication
+    - navigation [ref=e9]:
+      - button "Dashboard" [ref=e10] [cursor=pointer]
+      - button "User Registration" [ref=e11] [cursor=pointer]
+      - button "Typing Capture" [active] [ref=e12] [cursor=pointer]
+      - button "Verification" [ref=e13] [cursor=pointer]
+      - button "Results & Analytics" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - generic [ref=e16]: API Base
+      - code [ref=e17]: http://127.0.0.1:8001
+      - generic [ref=e19]: online
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Academic security analytics workstation
+        - heading "Typing Capture" [level=1] [ref=e58]
+      - generic [ref=e25]:
+        - button "Refresh Data" [ref=e26] [cursor=pointer]
+        - button "Train Models" [ref=e27] [cursor=pointer]
+    - region "Collect typing samples" [ref=e59]:
+      - generic [ref=e61]:
+        - paragraph [ref=e62]: Training data
+        - heading "Collect typing samples" [level=2] [ref=e63]
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - text: Claimed user
+            - combobox "Claimed user" [ref=e67]:
+              - option "Select user"
+              - option "ui_test_0529_b" [selected]
+              - option "husseina"
+              - option "ui_test_0529"
+          - generic [ref=e68]:
+            - text: Prompt phrase
+            - textbox "Prompt phrase" [ref=e69]: The quick brown fox jumps over the lazy dog
+          - generic [ref=e70]:
+            - text: Type the phrase here
+            - textbox "Type the phrase here" [ref=e71]
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - strong [ref=e74]: "0"
+              - text: events
+            - generic [ref=e75]:
+              - strong [ref=e76]: "--"
+              - text: ms avg dwell
+            - generic [ref=e77]:
+              - strong [ref=e78]: 0%
+              - text: phrase match
+          - generic [ref=e79]:
+            - button "Reset Capture" [ref=e80] [cursor=pointer]
+            - button "Submit Sample" [ref=e81] [cursor=pointer]
+        - article [ref=e82]:
+          - generic [ref=e84]:
+            - heading "Capture Trace" [level=3] [ref=e85]
+            - paragraph [ref=e86]: Keydown and keyup events captured with browser timestamps.
+          - generic [ref=e87]: No events captured.

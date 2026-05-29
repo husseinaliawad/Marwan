@@ -1,0 +1,56 @@
+- generic [ref=e2]:
+  - complementary "Primary navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: KD
+      - generic [ref=e6]:
+        - strong [ref=e7]: Keystroke IDS
+        - generic [ref=e8]: Behavioral authentication
+    - navigation [ref=e9]:
+      - button "Dashboard" [ref=e10] [cursor=pointer]
+      - button "User Registration" [ref=e11] [cursor=pointer]
+      - button "Typing Capture" [ref=e12] [cursor=pointer]
+      - button "Verification" [ref=e13] [cursor=pointer]
+      - button "Results & Analytics" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - generic [ref=e16]: API Base
+      - code [ref=e17]: http://127.0.0.1:8001
+      - generic [ref=e19]: offline
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Academic security analytics workstation
+        - heading "User Registration" [level=1] [ref=e58]
+      - generic [ref=e25]:
+        - button "Refresh Data" [ref=e26] [cursor=pointer]
+        - button "Train Models" [ref=e27] [cursor=pointer]
+    - status [ref=e86]: User 'ui_test_0529' already exists or is invalid.
+    - region "Register a participant" [ref=e59]:
+      - generic [ref=e61]:
+        - paragraph [ref=e62]: Enrollment
+        - heading "Register a participant" [level=2] [ref=e63]
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - text: Username
+            - textbox "Username" [ref=e67]:
+              - /placeholder: e.g. student_01
+              - text: ui_test_0529
+          - generic [ref=e68]:
+            - text: Full name
+            - textbox "Full name" [ref=e69]:
+              - /placeholder: Optional display name
+              - text: UI Test User
+          - button "Register User" [active] [ref=e70] [cursor=pointer]
+        - article [ref=e71]:
+          - generic [ref=e73]:
+            - heading "Registered Users" [level=3] [ref=e74]
+            - paragraph [ref=e75]: Users are listed with current enrollment sample counts.
+          - table [ref=e77]:
+            - rowgroup [ref=e78]:
+              - row "User Name Samples" [ref=e79]:
+                - columnheader "User" [ref=e80]
+                - columnheader "Name" [ref=e81]
+                - columnheader "Samples" [ref=e82]
+            - rowgroup [ref=e83]:
+              - row "No registered users yet." [ref=e84]:
+                - cell "No registered users yet." [ref=e85]

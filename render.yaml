@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: keystroke-dynamics-app
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: KEYSTROKE_DATABASE_PATH
+        value: /var/data/keystroke.db
+      - key: KEYSTROKE_ARTIFACTS_DIR
+        value: /var/data/artifacts
